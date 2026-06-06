@@ -66,3 +66,18 @@ npm run build
 ```bash
 npm run preview
 ```
+
+## Deployment (GitHub Pages)
+
+This repo is configured to deploy automatically to GitHub Pages via GitHub Actions.
+
+- Workflow file: `.github/workflows/deploy-pages.yml`
+- Trigger: every push to `main` (and manual runs via Actions tab)
+- Build output: `dist/`
+- Base path: auto-detected from `GITHUB_REPOSITORY` in CI
+
+If this is your first deploy, set Pages source to **GitHub Actions**:
+
+1. Open your repository on GitHub.
+2. Go to **Settings > Pages**.
+3. Under **Build and deployment**, choose **Source: GitHub Actions**.
