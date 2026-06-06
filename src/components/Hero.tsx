@@ -1,5 +1,6 @@
 import type { Component } from 'solid-js';
 import type { Profile } from '../types/portfolio';
+import profileImageUrl from '../assets/WillYum-Square.jpeg';
 
 type HeroProps = {
   profile: Profile;
@@ -31,7 +32,7 @@ const Hero: Component<HeroProps> = (props) => {
         </div>
       </div>
       <div class="hero-media" aria-hidden="true">
-        <img src="/WillYum-Square.jpeg" alt="" />
+        <img src={profileImageUrl} alt="" />
       </div>
     </header>
   );
