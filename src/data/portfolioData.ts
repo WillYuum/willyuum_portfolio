@@ -69,6 +69,25 @@ export const portfolioData: PortfolioContent = {
   ],
   games: [
     {
+      id: 'traffic-run',
+      title: 'Traffic Run',
+      shortDescription: 'Mobile-first Cocos Creator game released on Facebook, Viber, and browser.',
+      pitch:
+        'A from-scratch mobile-first game where I handled gameplay systems, localization, platform integrations, and performance optimization across multiple release channels.',
+      engineTools: ['Cocos Creator', 'TypeScript'],
+      platform: 'Mobile / Browser',
+      role: 'Game Developer',
+      responsibilities: [
+        'Developed the game from concept to release',
+        'Implemented gameplay systems',
+        'Integrated Facebook and Viber APIs',
+        'Handled localization and release support',
+      ],
+      keySystems: ['Mobile-first gameplay loop', 'Platform API integration', 'Localization', 'Draw call optimization'],
+      skillIds: ['gameplay-programming', 'ui-ux-implementation', 'web-backend-experience', 'game-feel-polish'],
+      mediaLabel: 'Traffic Run gameplay placeholder',
+    },
+    {
       id: 'biomic',
       title: 'Biomic',
       shortDescription: 'Unity PC ecosystem and resource-management game prototype.',
