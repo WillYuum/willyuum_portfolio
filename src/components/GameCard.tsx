@@ -16,30 +16,37 @@ const GameCard: Component<GameCardProps> = (props) => {
 
   return (
     <article class="card game-card">
-      <div class="card-header">
+      <div class="card-header game-card-header">
         <h3>{props.game.title}</h3>
         <p>{props.game.shortDescription}</p>
       </div>
-      <dl class="meta-grid">
-        <div>
+      <dl class="meta-grid game-card-meta">
+        <div class="meta-item">
           <dt>Engine / Tools</dt>
           <dd>{props.game.engineTools.join(', ')}</dd>
         </div>
-        <div>
+        <div class="meta-item">
           <dt>Platform</dt>
           <dd>{props.game.platform}</dd>
         </div>
-        <div>
+        <div class="meta-item">
           <dt>Role</dt>
           <dd>{props.game.role}</dd>
         </div>
       </dl>
-      <div class="tag-list" aria-label="Related skills">
-        <For each={props.game.skillIds}>
-          {(skillId) => <span class="pill">{getSkillName(skillId)}</span>}
-        </For>
+      <div class="game-card-skills">
+        <span class="tag-list-label">Key skills</span>
+        <div class="tag-list" aria-label="Related skills">
+          <For each={props.game.skillIds}>
+            {(skillId) => <span class="pill">{getSkillName(skillId)}</span>}
+          </For>
+        </div>
       </div>
-      <button type="button" class="btn btn-secondary" onClick={() => props.onViewDetails(props.game.id)}>
+      <button
+        type="button"
+        class="btn btn-secondary game-card-cta"
+        onClick={() => props.onViewDetails(props.game.id)}
+      >
         View details
       </button>
     </article>
