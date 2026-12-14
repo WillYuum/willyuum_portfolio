@@ -1,4 +1,4 @@
-import { createMemo, createSignal, Match, onCleanup, onMount, Switch, type Component } from 'solid-js';
+import { createMemo, createSignal, Match, onCleanup, onMount, Show, Switch, type Component } from 'solid-js';
 import About from './components/About';
 import Contact from './components/Contact';
 import GameDetails from './components/GameDetails';
@@ -33,6 +33,9 @@ const App: Component = () => {
     }
     return portfolioData.games.find((game) => game.id === gameId) ?? null;
   });
+
+  const gameProjectId = createMemo(() => route().match(/^#\/games\/([^/?#]+)$/)?.[1] ?? null);
+  const gameProject = createMemo(() => portfolioData.games.find((game) => game.id === gameProjectId()));
 
   let skillsSection: HTMLElement | undefined;
   let gamesSection: HTMLElement | undefined;
@@ -70,10 +73,40 @@ const App: Component = () => {
         </Match>
 
         <Match when={route() === '#/games'}>
-          <main class="layout">
-            <a class="inline-link" href="#/">Back to home</a>
-            <h1>Games</h1>
+          <main class="layout games-page">
+            <nav class="page-nav" aria-label="Page navigation">
+              <a class="inline-link" href="#/">Back to home</a>
+            </nav>
+            <header class="games-page-header">
+              <p class="eyebrow">Selected work</p>
+              <h1>Games</h1>
+              <p>Experiments, prototypes, and games built across different worlds and systems.</p>
+            </header>
+            <GamesGrid
+              games={portfolioData.games}
+              skills={portfolioData.skills}
+              onViewDetails={handleViewDetails}
+              linkToProjects
+            />
           </main>
+        </Match>
+
+        <Match when={gameProjectId()}>
+          <Show
+            when={gameProject()}
+            fallback={
+              <main class="layout">
+                <h1>Page not found</h1>
+                <a class="inline-link" href="#/games">Back to games</a>
+              </main>
+            }
+          >
+            <nav class="layout page-nav project-page-nav" aria-label="Page navigation">
+              <a class="inline-link" href="#/games">Back to games</a>
+              <a class="inline-link" href="#/">Home</a>
+            </nav>
+            <main class="layout game-project-page" aria-label="Game project"></main>
+          </Show>
         </Match>
 
         <Match when={route() === '#/development'}>
