@@ -1,4 +1,4 @@
-import { createMemo, createSignal, type Component } from 'solid-js';
+import { createMemo, createSignal, Match, onCleanup, onMount, Switch, type Component } from 'solid-js';
 import About from './components/About';
 import Contact from './components/Contact';
 import GameDetails from './components/GameDetails';
@@ -10,6 +10,13 @@ import { portfolioData } from './data/portfolioData';
 const App: Component = () => {
   const [selectedSkillId, setSelectedSkillId] = createSignal<string | null>(null);
   const [selectedGameId, setSelectedGameId] = createSignal<string | null>(null);
+  const [route, setRoute] = createSignal(window.location.hash || '#/');
+
+  onMount(() => {
+    const updateRoute = () => setRoute(window.location.hash || '#/');
+    window.addEventListener('hashchange', updateRoute);
+    onCleanup(() => window.removeEventListener('hashchange', updateRoute));
+  });
 
   const filteredGames = createMemo(() => {
     const skillId = selectedSkillId();
@@ -47,54 +54,84 @@ const App: Component = () => {
 
   return (
     <div class="app-shell">
-      <Hero
-        profile={portfolioData.profile}
-        onExploreSkills={() => scrollToSection(skillsSection)}
-        onViewGames={() => scrollToSection(gamesSection)}
-      />
+      <Switch
+        fallback={
+          <main class="layout">
+            <h1>Page not found</h1>
+            <a class="inline-link" href="#/">Back to home</a>
+          </main>
+        }
+      >
+        <Match when={route() === '#/'}>
+          <Hero profile={portfolioData.profile}>
+            <a class="btn btn-primary" href="#/development">Development</a>
+            <a class="btn btn-secondary" href="#/games">Games</a>
+          </Hero>
+        </Match>
 
-      <main class="layout">
-        <section class="section" id="skills" ref={(el) => (skillsSection = el)}>
-          <SkillExplorer
-            skills={portfolioData.skills}
-            games={filteredGames()}
-            selectedSkillId={selectedSkillId()}
-            onSelectSkill={handleSkillSelect}
-            onClearSkill={() => setSelectedSkillId(null)}
-            onViewDetails={handleViewDetails}
-          />
-        </section>
+        <Match when={route() === '#/games'}>
+          <main class="layout">
+            <a class="inline-link" href="#/">Back to home</a>
+            <h1>Games</h1>
+          </main>
+        </Match>
 
-        <section class="section" id="games" ref={(el) => (gamesSection = el)}>
-          <div class="section-heading">
-            <h2>Game Projects</h2>
-            <p>
-              Browse all projects. Select any game to see exactly what I built and which systems I owned.
-            </p>
-          </div>
-          <GamesGrid
-            games={portfolioData.games}
-            skills={portfolioData.skills}
-            onViewDetails={handleViewDetails}
-          />
-        </section>
+        <Match when={route() === '#/development'}>
+          <nav class="layout page-nav">
+            <a class="inline-link" href="#/">Back to home</a>
+          </nav>
+          <Hero profile={portfolioData.profile}>
+            <button type="button" class="btn btn-primary" onClick={() => scrollToSection(skillsSection)}>
+              Explore Skills
+            </button>
+            <button type="button" class="btn btn-secondary" onClick={() => scrollToSection(gamesSection)}>
+              View Games
+            </button>
+          </Hero>
+          <main class="layout">
+            <section class="section" id="skills" ref={(el) => (skillsSection = el)}>
+              <SkillExplorer
+                skills={portfolioData.skills}
+                games={filteredGames()}
+                selectedSkillId={selectedSkillId()}
+                onSelectSkill={handleSkillSelect}
+                onClearSkill={() => setSelectedSkillId(null)}
+                onViewDetails={handleViewDetails}
+              />
+            </section>
 
-        {selectedGame() && (
-          <section class="section" id="game-details" ref={(el) => (detailsSection = el)}>
-            <GameDetails
-              game={selectedGame()!}
-              skills={portfolioData.skills}
-              onClose={() => {
-                setSelectedGameId(null);
-                scrollToSection(gamesSection);
-              }}
-            />
-          </section>
-        )}
+            <section class="section" id="games" ref={(el) => (gamesSection = el)}>
+              <div class="section-heading">
+                <h2>Game Projects</h2>
+                <p>
+                  Browse all projects. Select any game to see exactly what I built and which systems I owned.
+                </p>
+              </div>
+              <GamesGrid
+                games={portfolioData.games}
+                skills={portfolioData.skills}
+                onViewDetails={handleViewDetails}
+              />
+            </section>
 
-        <About text={portfolioData.aboutText} />
-        <Contact email={portfolioData.email} links={portfolioData.contactLinks} />
-      </main>
+            {selectedGame() && (
+              <section class="section" id="game-details" ref={(el) => (detailsSection = el)}>
+                <GameDetails
+                  game={selectedGame()!}
+                  skills={portfolioData.skills}
+                  onClose={() => {
+                    setSelectedGameId(null);
+                    scrollToSection(gamesSection);
+                  }}
+                />
+              </section>
+            )}
+
+            <About text={portfolioData.aboutText} />
+            <Contact email={portfolioData.email} links={portfolioData.contactLinks} />
+          </main>
+        </Match>
+      </Switch>
     </div>
   );
 };

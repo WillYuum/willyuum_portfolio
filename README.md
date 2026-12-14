@@ -11,7 +11,8 @@ A lightweight, responsive portfolio website built with SolidJS, TypeScript, and 
 
 ## Features
 
-- Hero section with quick intro and section shortcuts
+- Home page with a hero introduction and links to Development and Games
+- Original portfolio at `#/development` and an empty Games page at `#/games` (hash routing supports GitHub Pages)
 - Skill explorer with clickable skill cards
 - Skill-driven game filtering flow
 - Reusable game cards and detailed game view

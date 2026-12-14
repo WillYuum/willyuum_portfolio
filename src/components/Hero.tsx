@@ -1,11 +1,10 @@
-import type { Component } from 'solid-js';
+import type { Component, JSX } from 'solid-js';
 import type { Profile } from '../types/portfolio';
 import profileImageUrl from '../assets/WillYum-Square.jpeg';
 
 type HeroProps = {
   profile: Profile;
-  onExploreSkills: () => void;
-  onViewGames: () => void;
+  children: JSX.Element;
 };
 
 const Hero: Component<HeroProps> = (props) => {
@@ -23,12 +22,7 @@ const Hero: Component<HeroProps> = (props) => {
         <p class="hero-title">{props.profile.title}</p>
         <p class="hero-intro">{props.profile.intro}</p>
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary" onClick={props.onExploreSkills}>
-            Explore Skills
-          </button>
-          <button type="button" class="btn btn-secondary" onClick={props.onViewGames}>
-            View Games
-          </button>
+          {props.children}
         </div>
       </div>
       <div class="hero-media" aria-hidden="true">
